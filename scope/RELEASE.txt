@@ -1,0 +1,2 @@
+SCOPE 0.1.1
+Includes persistent spatial annotations, local data storage, backup and restore.
