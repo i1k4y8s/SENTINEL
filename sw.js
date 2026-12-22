@@ -1,4 +1,4 @@
-const CACHE="sentinel-mobile-0.2";
+const CACHE="sentinel-mobile-0.3";
 const ASSETS=["./","./index.html","./app.js","./manifest.webmanifest","./icons/sentinel.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
