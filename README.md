@@ -1,4 +1,4 @@
-# SENTINEL Mobile 0.1
+# SENTINEL Mobile 0.2
 
 Prototype PWA conçu pour être piloté depuis un iPhone, sans abonnement Apple Developer et sans Cloudflare.
 
