@@ -165,6 +165,7 @@ main{max-width:780px;padding:16px 14px calc(120px + env(safe-area-inset-bottom))
    <button class="qchoice" data-qtype="vehicule"><b>▰</b><span>VÉHICULE</span></button>
    <button class="qchoice" data-qtype="fait"><b>◷</b><span>FAIT / ÉVÉNEMENT</span></button>
    <button class="qchoice" data-qtype="constat"><b>◎</b><span>CONSTAT TERRAIN</span></button>
+   <button class="qchoice" data-qtype="photo"><b>▧</b><span>PHOTO TERRAIN</span></button>
    <button class="qchoice" data-qtype="piece"><b>▤</b><span>PIÈCE / DOCUMENT</span></button>
    <button class="qchoice" data-qtype="temoignage"><b>❝</b><span>TÉMOIGNAGE</span></button>
   </div>
@@ -229,7 +230,6 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.v
 
 /* Capture terrain ultra-rapide */
 const qState={type:null};
-const qState={type:null};
 const qMeta={
  personne:{label:'Personne / acteur',placeholder:'Nom, identité déclarée ou désignation',kind:'entity',entityType:'Personne'},
  lieu:{label:'Localisation / site',placeholder:'Adresse, lieu, zone ou coordonnées',kind:'entity',entityType:'Lieu'},
@@ -238,6 +238,7 @@ const qMeta={
  fait:{label:'Fait / événement',placeholder:'Que s’est-il passé ?',kind:'event'},
  constat:{label:'Constat terrain',placeholder:'Décrire ce qui est directement observé',kind:'entity',entityType:'Observation'},
  piece:{label:'Pièce / document',placeholder:'Titre ou description de la pièce',kind:'source'},
+ photo:{label:'Photo terrain',placeholder:'Description courte de la photo',kind:'source'},
  temoignage:{label:'Témoignage / déclaration',placeholder:'Référence ou résumé du témoignage',kind:'source'}
 };
 function qOpen(){ $('quickShade').classList.add('open');qSelect(''); }
@@ -251,7 +252,7 @@ function qSelect(t){
  f.innerHTML='<div><label for="qMain">'+m.label+'</label><input id="qMain" autocomplete="off" placeholder="'+m.placeholder+'" maxlength="300"></div>'+
  (t==='fait'?'<div><label for="qDate">Date et heure du fait</label><input id="qDate" type="datetime-local"></div>':'')+
  ((t==='piece'||t==='temoignage')?'<div><label for="qOrigin">Origine / référence (facultatif)</label><input id="qOrigin" placeholder="Référence, auteur, URL…"></div>':'')+
- (t==='piece'?'<div><label for="qFile">Joindre une pièce (facultatif)</label><input id="qFile" type="file"></div>':'')+
+ ((t==='piece'||t==='photo')?'<div><label for="qFile">'+(t==='photo'?'Prendre une photo ou choisir une image':'Joindre une pièce (facultatif)')+'</label><input id="qFile" type="file" '+(t==='photo'?'accept="image/*" capture="environment"':'')+'></div>':'')+
  '<div><label for="qNote">Précisions (facultatif)</label><textarea id="qNote" placeholder="Note brève, contexte, référence…"></textarea></div>'+
  '<div><label for="qCase">Rattacher à un dossier (facultatif)</label><select id="qCase"><option value="">À classer plus tard</option>'+cases().map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></div>';
  save.disabled=false;$('qMain').focus();
@@ -265,7 +266,7 @@ async function qSave(){
  else if(m.kind==='source'){
   const file=$('qFile')?.files?.[0];let fileData=null,hash=null,fileName=null;
   if(file){fileData=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});hash=await hashFile(file);fileName=file.name}
-  r={kind:'source',title:v,type:t==='temoignage'?'Entretien / témoignage':'Document',caseId,origin:$('qOrigin')?.value.trim()||'',notes:note,status:'À vérifier',fileData,fileName,fileSize:file?.size||0,hash};
+  r={kind:'source',title:v,type:t==='temoignage'?'Entretien / témoignage':t==='photo'?'Photographie':'Document',caseId,origin:$('qOrigin')?.value.trim()||'',notes:note,status:'À vérifier',fileData,fileName,fileSize:file?.size||0,hash};
  } else r={kind:'entity',name:v,type:m.entityType,caseId,description:note,status:'À vérifier'};
  r.capturedAt=now();await add(r);qClose();go('overview');
 }
