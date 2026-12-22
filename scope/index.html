@@ -267,7 +267,7 @@ async function qSave(){
   if(file){fileData=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});hash=await hashFile(file);fileName=file.name}
   r={kind:'source',title:v,type:t==='temoignage'?'Entretien / témoignage':'Document',caseId,origin:$('qOrigin')?.value.trim()||'',notes:note,status:'À vérifier',fileData,fileName,fileSize:file?.size||0,hash};
  } else r={kind:'entity',name:v,type:m.entityType,caseId,description:note,status:'À vérifier'};
- await add(r);qClose();go('overview');
+ r.capturedAt=now();await add(r);qClose();go('overview');
 }
 $('quickFab').onclick=qOpen;$('quickClose').onclick=qClose;$('quickCancel').onclick=qClose;$('quickSave').onclick=qSave;
 $('quickShade').addEventListener('click',e=>{if(e.target===$('quickShade'))qClose()});
