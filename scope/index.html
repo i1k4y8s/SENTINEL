@@ -27,7 +27,7 @@
 .qactions button{flex:1;min-height:48px}
 @media(min-width:700px){#quickShade{align-items:center}}
 
-</style>
+#quickPanel{border-radius:24px;background:linear-gradient(155deg,#17263b,#0d1727);border-color:#344b67}#quickPanel .qsub{letter-spacing:.15px}.qchoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qchoice{min-height:82px;border-radius:14px;background:#101e30;border-color:#2b405a;padding:8px 4px}.qchoice b{font-size:25px;color:#8fd8fa}.qchoice span{font-size:9px;letter-spacing:.45px;font-weight:800;text-align:center}.qchoice.selected{background:#173b52;border-color:#7dd3fc;box-shadow:inset 0 0 0 1px #7dd3fc}.qactions button{border-radius:13px}@media(max-width:360px){.qchoices{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">⌕</div><div><strong>SCOPE</strong><small>INVESTIGATION WORKSPACE · LOCAL FIRST</small></div></div><div class="header-actions"><button id="exportTop">↥ <span>Exporter</span></button><button id="importTop">↧ <span>Importer</span></button><input id="importFile" type="file" accept="application/json,.json" class="hide"></div></header>
@@ -88,12 +88,14 @@
  <div id="quickPanel">
   <div class="row"><div><h2 id="quickTitle">Capture rapide</h2><p class="qsub">Une info, un geste. Tu complèteras plus tard.</p></div><button id="quickClose" aria-label="Fermer">✕</button></div>
   <div class="qchoices">
-   <button class="qchoice" data-qtype="qui"><b>👤</b>QUI</button>
-   <button class="qchoice" data-qtype="quoi"><b>📦</b>QUOI</button>
-   <button class="qchoice" data-qtype="ou"><b>📍</b>OÙ</button>
-   <button class="qchoice" data-qtype="quand"><b>🕒</b>QUAND</button>
-   <button class="qchoice" data-qtype="comment"><b>📝</b>OBSERVATION</button>
-   <button class="qchoice" data-qtype="source"><b>📎</b>SOURCE</button>
+   <button class="qchoice" data-qtype="personne"><b>♙</b><span>PERSONNE</span></button>
+   <button class="qchoice" data-qtype="lieu"><b>⌖</b><span>LOCALISATION</span></button>
+   <button class="qchoice" data-qtype="objet"><b>◇</b><span>ÉLÉMENT</span></button>
+   <button class="qchoice" data-qtype="vehicule"><b>▰</b><span>VÉHICULE</span></button>
+   <button class="qchoice" data-qtype="fait"><b>◷</b><span>FAIT / ÉVÉNEMENT</span></button>
+   <button class="qchoice" data-qtype="constat"><b>◎</b><span>CONSTAT TERRAIN</span></button>
+   <button class="qchoice" data-qtype="piece"><b>▤</b><span>PIÈCE / DOCUMENT</span></button>
+   <button class="qchoice" data-qtype="temoignage"><b>❝</b><span>TÉMOIGNAGE</span></button>
   </div>
   <div id="quickFields"><p class="muted small">Choisis une catégorie pour enregistrer une information.</p></div>
   <div class="qactions"><button id="quickCancel">Annuler</button><button id="quickSave" class="primary" disabled>＋ Enregistrer</button></div>
@@ -156,13 +158,16 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.v
 
 /* Capture terrain ultra-rapide */
 const qState={type:null};
+const qState={type:null};
 const qMeta={
- qui:{label:'Qui ?',placeholder:'Nom ou désignation',kind:'entity',entityType:'Personne'},
- quoi:{label:'Quoi ?',placeholder:'Objet, véhicule, élément…',kind:'entity',entityType:'Objet'},
- ou:{label:'Où ?',placeholder:'Lieu ou adresse',kind:'entity',entityType:'Lieu'},
- quand:{label:'Quand ?',placeholder:'Que s’est-il passé ?',kind:'event'},
- comment:{label:'Observation',placeholder:'Note courte, détail constaté…',kind:'entity',entityType:'Observation'},
- source:{label:'Source / pièce',placeholder:'Titre ou description',kind:'source'}
+ personne:{label:'Personne / acteur',placeholder:'Nom, identité déclarée ou désignation',kind:'entity',entityType:'Personne'},
+ lieu:{label:'Localisation / site',placeholder:'Adresse, lieu, zone ou coordonnées',kind:'entity',entityType:'Lieu'},
+ objet:{label:'Élément matériel',placeholder:'Objet, équipement, trace matérielle…',kind:'entity',entityType:'Objet'},
+ vehicule:{label:'Véhicule',placeholder:'Type, marque, modèle ou immatriculation observée',kind:'entity',entityType:'Véhicule'},
+ fait:{label:'Fait / événement',placeholder:'Que s’est-il passé ?',kind:'event'},
+ constat:{label:'Constat terrain',placeholder:'Décrire ce qui est directement observé',kind:'entity',entityType:'Observation'},
+ piece:{label:'Pièce / document',placeholder:'Titre ou description de la pièce',kind:'source'},
+ temoignage:{label:'Témoignage / déclaration',placeholder:'Référence ou résumé du témoignage',kind:'source'}
 };
 function qOpen(){ $('quickShade').classList.add('open');qSelect(''); }
 function qClose(){ $('quickShade').classList.remove('open'); }
@@ -170,15 +175,15 @@ function qSelect(t){
  qState.type=t||null;
  document.querySelectorAll('[data-qtype]').forEach(b=>b.classList.toggle('selected',b.dataset.qtype===t));
  const f=$('quickFields'),save=$('quickSave');
- if(!t){f.innerHTML='<p class="muted small">Choisis une catégorie pour enregistrer une information.</p>';save.disabled=true;return}
- const m=qMeta[t],label=m.label;
- f.innerHTML='<div><label for="qMain">'+label+'</label><input id="qMain" autocomplete="off" placeholder="'+m.placeholder+'" maxlength="300"></div>'+
- (t==='quand'?'<div><label for="qDate">Date et heure (facultatif)</label><input id="qDate" type="datetime-local"></div>':'')+
- (t==='source'?'<div><label for="qOrigin">Origine / URL (facultatif)</label><input id="qOrigin" placeholder="Lien, auteur, référence…"></div>':'')+
- '<div><label for="qNote">'+(t==='comment'?'Détail (facultatif)':'Précision (facultatif)')+'</label><textarea id="qNote" placeholder="Quelques mots…"></textarea></div>'+
- '<div><label for="qCase">Dossier (facultatif)</label><select id="qCase"><option value="">À classer plus tard</option>'+cases().map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></div>';
- save.disabled=false;
- $('qMain').focus();
+ if(!t){f.innerHTML='<p class="muted small">Sélectionne un type de relevé pour commencer.</p>';save.disabled=true;return}
+ const m=qMeta[t];
+ f.innerHTML='<div><label for="qMain">'+m.label+'</label><input id="qMain" autocomplete="off" placeholder="'+m.placeholder+'" maxlength="300"></div>'+
+ (t==='fait'?'<div><label for="qDate">Date et heure du fait</label><input id="qDate" type="datetime-local"></div>':'')+
+ ((t==='piece'||t==='temoignage')?'<div><label for="qOrigin">Origine / référence (facultatif)</label><input id="qOrigin" placeholder="Référence, auteur, URL…"></div>':'')+
+ (t==='piece'?'<div><label for="qFile">Joindre une pièce (facultatif)</label><input id="qFile" type="file"></div>':'')+
+ '<div><label for="qNote">Précisions (facultatif)</label><textarea id="qNote" placeholder="Note brève, contexte, référence…"></textarea></div>'+
+ '<div><label for="qCase">Rattacher à un dossier (facultatif)</label><select id="qCase"><option value="">À classer plus tard</option>'+cases().map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></div>';
+ save.disabled=false;$('qMain').focus();
 }
 async function qSave(){
  const t=qState.type,m=qMeta[t],v=$('qMain')?.value.trim();
@@ -186,8 +191,11 @@ async function qSave(){
  const note=$('qNote')?.value.trim()||'',caseId=$('qCase')?.value||'';
  let r;
  if(m.kind==='event')r={kind:'event',title:v,date:$('qDate')?.value||'',caseId,status:'À vérifier',description:note};
- else if(m.kind==='source')r={kind:'source',title:v,type:'Autre',caseId,origin:$('qOrigin')?.value.trim()||'',notes:note,status:'À vérifier',fileData:null,fileName:null,fileSize:0,hash:null};
- else r={kind:'entity',name:v,type:m.entityType,caseId,description:note,status:'À vérifier'};
+ else if(m.kind==='source'){
+  const file=$('qFile')?.files?.[0];let fileData=null,hash=null,fileName=null;
+  if(file){fileData=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});hash=await hashFile(file);fileName=file.name}
+  r={kind:'source',title:v,type:t==='temoignage'?'Entretien / témoignage':'Document',caseId,origin:$('qOrigin')?.value.trim()||'',notes:note,status:'À vérifier',fileData,fileName,fileSize:file?.size||0,hash};
+ } else r={kind:'entity',name:v,type:m.entityType,caseId,description:note,status:'À vérifier'};
  await add(r);qClose();go('overview');
 }
 $('quickFab').onclick=qOpen;$('quickClose').onclick=qClose;$('quickCancel').onclick=qClose;$('quickSave').onclick=qSave;
