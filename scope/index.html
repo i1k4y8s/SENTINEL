@@ -27,7 +27,59 @@
 .qactions button{flex:1;min-height:48px}
 @media(min-width:700px){#quickShade{align-items:center}}
 
-#quickPanel{border-radius:24px;background:linear-gradient(155deg,#17263b,#0d1727);border-color:#344b67}#quickPanel .qsub{letter-spacing:.15px}.qchoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qchoice{min-height:82px;border-radius:14px;background:#101e30;border-color:#2b405a;padding:8px 4px}.qchoice b{font-size:25px;color:#8fd8fa}.qchoice span{font-size:9px;letter-spacing:.45px;font-weight:800;text-align:center}.qchoice.selected{background:#173b52;border-color:#7dd3fc;box-shadow:inset 0 0 0 1px #7dd3fc}.qactions button{border-radius:13px}@media(max-width:360px){.qchoices{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+#quickPanel{border-radius:24px;background:linear-gradient(155deg,#17263b,#0d1727);border-color:#344b67}#quickPanel .qsub{letter-spacing:.15px}.qchoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.qchoice{min-height:82px;border-radius:14px;background:#101e30;border-color:#2b405a;padding:8px 4px}.qchoice b{font-size:25px;color:#8fd8fa}.qchoice span{font-size:9px;letter-spacing:.45px;font-weight:800;text-align:center}.qchoice.selected{background:#173b52;border-color:#7dd3fc;box-shadow:inset 0 0 0 1px #7dd3fc}.qactions button{border-radius:13px}@media(max-width:360px){.qchoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* SCOPE FIELD UI — high-visibility, one-hand operation */
+:root{--bg:#080d15;--panel:#111c2b;--panel2:#17263a;--line:#40536a;--text:#fff;--muted:#c1ccda;--accent:#b8f34a;--green:#9df2c8}
+body{font-size:17px;background:#080d15;color:#fff}
+header{padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;background:#080d15f5;border-bottom:1px solid #33445a}
+.brand strong{font-size:20px;letter-spacing:2.5px}.brand small{font-size:11px;color:#d0dae7;letter-spacing:1.2px}
+.header-actions{display:none}
+main{max-width:780px;padding:16px 14px calc(120px + env(safe-area-inset-bottom))}
+.hero,.stats,#tabs,#overview{display:none!important}
+#fieldHome{display:block;margin:0 auto}
+.field-top{padding:8px 2px 18px}
+.field-kicker{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--accent)}
+.field-top h1{font-size:clamp(30px,8vw,42px);line-height:1.05;letter-spacing:-1px;margin:10px 0 8px}
+.field-top p{font-size:17px;line-height:1.4;color:#d1dbe8;margin:0}
+.field-capture{width:100%;min-height:94px;border:0;border-radius:20px;background:var(--accent);color:#10190a;font-size:25px;font-weight:950;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:15px;box-shadow:0 8px 0 #688e24;margin:10px 0 22px}
+.field-capture span{font-size:42px;line-height:1}
+.field-label{font-size:13px;letter-spacing:1.7px;font-weight:900;color:#d2deeb;margin:20px 2px 11px}
+.field-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-shortcut{min-height:112px;border-radius:17px;background:#142236;border:2px solid #53667d;color:#fff;display:flex;align-items:center;gap:13px;text-align:left;padding:14px;font-size:18px;font-weight:850}
+.field-shortcut .symbol{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#263b50;display:grid;place-items:center;font-size:27px;color:var(--accent)}
+.field-shortcut:active{background:#24384c;transform:scale(.985)}
+.field-more{width:100%;min-height:58px;margin-top:12px;background:#101a29;border:2px solid #64758a;font-size:17px}
+.field-bottom{position:fixed;z-index:25;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#080d15f5;backdrop-filter:blur(14px);border-top:1px solid #40536a;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.field-bottom button{min-height:58px;border-radius:14px;background:#17263a;border:1px solid #566a82;color:#fff;font-size:15px;font-weight:850}
+.field-bottom button.active{background:#b8f34a;color:#10190a;border-color:#b8f34a}
+#quickShade{align-items:flex-end;padding:0;background:#050a11ed}
+#quickPanel{width:100%;max-width:680px;max-height:94dvh;border-radius:24px 24px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));background:#101b2a;border:1px solid #5c7089}
+#quickPanel h2{font-size:25px;color:#fff}
+#quickPanel .qsub{font-size:15px;color:#d0d9e5}
+.qchoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qchoice{min-height:84px;border:2px solid #566b84;background:#17283c;border-radius:15px;color:#fff;font-size:15px;font-weight:900}
+.qchoice b{font-size:29px;color:var(--accent)}
+.qchoice span{font-size:13px;letter-spacing:.3px}
+.qchoice.selected{background:#2b421a;border-color:var(--accent);color:#fff}
+#quickFields{gap:13px}
+#quickFields label{font-size:14px;color:#e0e8f1;font-weight:800}
+#quickFields input,#quickFields textarea,#quickFields select{font-size:19px;min-height:56px;padding:14px;background:#07111d;color:#fff;border:2px solid #62758c;border-radius:13px}
+#quickFields textarea{min-height:100px}
+.qactions button{min-height:60px;font-size:18px;border-radius:14px}
+.qactions button.primary{background:var(--accent);border-color:var(--accent);color:#10190a}
+#quickClose{min-width:48px;min-height:48px;font-size:20px}
+.view:not(#overview){padding-bottom:20px}
+.view .card{background:#111e30;border:1px solid #4a6079;border-radius:17px;padding:17px}
+.view h2{font-size:22px}
+.view input,.view select,.view textarea{font-size:17px;min-height:52px;background:#07111d;color:#fff;border:1.5px solid #62758c}
+.view button{min-height:48px;font-size:16px}
+.view .small,.view .muted,.view .field label{color:#d0dbe7;font-size:14px}
+.view .item{background:#0c1725;border-color:#4b6078;padding:14px}
+.view .item strong{font-size:17px}
+.view .item p{font-size:14px;color:#c8d4e2}
+.view .empty{font-size:15px;color:#d0dbe7}
+@media(min-width:700px){#quickShade{align-items:center;padding:18px}#quickPanel{border-radius:24px}.field-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">⌕</div><div><strong>SCOPE</strong><small>INVESTIGATION WORKSPACE · LOCAL FIRST</small></div></div><div class="header-actions"><button id="exportTop">↥ <span>Exporter</span></button><button id="importTop">↧ <span>Importer</span></button><input id="importFile" type="file" accept="application/json,.json" class="hide"></div></header>
@@ -35,6 +87,25 @@
 <section class="hero"><div class="eyebrow">PRIVATE INVESTIGATION · RESEARCH · DOCUMENTATION</div><h1>Relier les faits. Comprendre l'ensemble.</h1><p>Un espace de travail local pour organiser des dossiers, recouper des sources, reconstruire des chronologies et explorer les relations entre personnes, lieux, organisations et événements.</p></section>
 <div class="stats"><div class="stat"><b id="sCases">0</b><span>Dossiers</span></div><div class="stat"><b id="sEntities">0</b><span>Entités</span></div><div class="stat"><b id="sSources">0</b><span>Sources & pièces</span></div><div class="stat"><b id="sEvents">0</b><span>Événements</span></div></div>
 <nav class="tabs" id="tabs"><button class="active" data-view="overview">Vue d'ensemble</button><button data-view="cases">Dossiers</button><button data-view="entities">Entités</button><button data-view="sources">Sources & pièces</button><button data-view="relations">Connexions</button><button data-view="timeline">Chronologie</button><button data-view="spatial">Espace 3D</button><button data-view="search">Recherche</button><button data-view="settings">Confidentialité</button></nav>
+
+
+<section id="fieldHome">
+ <div class="field-top"><div class="field-kicker">MODE TERRAIN · SAISIE RAPIDE</div><h1>Qu'observez-vous ?</h1><p>Enregistrez un élément maintenant. Le classement et l'analyse viendront ensuite.</p></div>
+ <button class="field-capture" id="fieldCapture"><span>＋</span> CAPTURER UNE INFO</button>
+ <div class="field-label">ACCÈS DIRECT</div>
+ <div class="field-shortcuts">
+  <button class="field-shortcut" data-field-type="personne"><span class="symbol">♙</span><span>Personne</span></button>
+  <button class="field-shortcut" data-field-type="lieu"><span class="symbol">⌖</span><span>Lieu / site</span></button>
+  <button class="field-shortcut" data-field-type="objet"><span class="symbol">◇</span><span>Objet / trace</span></button>
+  <button class="field-shortcut" data-field-type="fait"><span class="symbol">◷</span><span>Fait constaté</span></button>
+ </div>
+ <button class="field-more" id="fieldMore">＋ Autres types de relevé</button>
+</section>
+<nav class="field-bottom" aria-label="Navigation principale">
+ <button class="active" data-field-nav="terrain">⌖  TERRAIN</button>
+ <button data-field-nav="cases">▣  DOSSIERS</button>
+ <button data-field-nav="entities">▤  REGISTRE</button>
+</nav>
 
 <section class="view active" id="overview">
  <div class="grid">
@@ -202,6 +273,21 @@ $('quickFab').onclick=qOpen;$('quickClose').onclick=qClose;$('quickCancel').oncl
 $('quickShade').addEventListener('click',e=>{if(e.target===$('quickShade'))qClose()});
 document.querySelectorAll('[data-qtype]').forEach(b=>b.onclick=()=>qSelect(b.dataset.qtype));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')qClose()});
+
+
+/* Navigation terrain simplifiée */
+function openQuickType(t){qOpen();qSelect(t)}
+$('fieldCapture').onclick=qOpen;
+$('fieldMore').onclick=()=>{qOpen();qSelect('')};
+document.querySelectorAll('[data-field-type]').forEach(b=>b.onclick=()=>openQuickType(b.dataset.fieldType));
+document.querySelectorAll('[data-field-nav]').forEach(b=>b.onclick=()=>{
+ const target=b.dataset.fieldNav;
+ $('fieldHome').style.display=target==='terrain'?'block':'none';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id=== (target==='cases'?'cases':target==='entities'?'entities':'overview')));
+ document.querySelectorAll('[data-field-nav]').forEach(x=>x.classList.toggle('active',x===b));
+ if(target==='terrain')window.scrollTo({top:0,behavior:'smooth'});
+ else {window.scrollTo({top:0,behavior:'smooth'});}
+});
 
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='spatial')drawRoom();window.scrollTo({top:0,behavior:'smooth'})}
 (async()=>{try{db=await openDB();await refresh();drawRoom()}catch(e){alert('Stockage local indisponible : '+e.message)}})();
