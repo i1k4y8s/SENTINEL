@@ -6,6 +6,27 @@
 <title>SCOPE — Investigation workspace</title>
 <style>
 :root{color-scheme:dark;--bg:#090e1a;--panel:#111b2d;--panel2:#16243a;--line:#293b56;--text:#edf3ff;--muted:#93a5bf;--accent:#7dd3fc;--green:#6ee7b7;--amber:#fbbf24;--red:#fb7185}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1d3554 0,transparent 45%),var(--bg);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;font-weight:650}button.primary{background:var(--accent);color:#06121d;border-color:var(--accent)}button.danger{color:#fecdd3;border-color:#713545}button:disabled{opacity:.45;cursor:not-allowed}header{position:sticky;top:0;z-index:5;background:#0a1020ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#1b4963,#14263b);display:grid;place-items:center;color:var(--accent);font-size:21px;border:1px solid #35617d}.brand strong{letter-spacing:2px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:2px}.header-actions{display:flex;gap:7px}.header-actions button{padding:9px 10px;font-size:12px}main{max-width:1180px;margin:auto;padding:18px 14px 70px}.hero{padding:22px;border:1px solid #2b4664;border-radius:20px;background:linear-gradient(125deg,#142b43,#111a2c 70%);margin-bottom:14px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}.hero h1{font-size:27px;margin:9px 0 7px}.hero p{color:var(--muted);line-height:1.55;margin:0;max-width:680px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.stat,.card{background:linear-gradient(145deg,#142138,#101827);border:1px solid var(--line);border-radius:15px}.stat{padding:13px}.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;font-size:12px}.tabs button.active{background:#15344a;color:var(--accent);border-color:#37647e}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:16px;margin-bottom:12px;min-width:0}.card h2,.card h3{margin:0 0 12px}.card h2{font-size:17px}.card h3{font-size:14px}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.5}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#0a1322;color:var(--text);outline:none}textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#5ba9d0}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.list{display:grid;gap:8px}.item{border:1px solid var(--line);background:#0d1727;border-radius:11px;padding:11px;display:flex;gap:10px;align-items:flex-start}.item .grow{flex:1;min-width:0}.item strong{font-size:13px}.item p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.45;overflow-wrap:anywhere}.pill{display:inline-block;border:1px solid #38536d;border-radius:99px;padding:3px 7px;color:#b8d5e9;font-size:9px;white-space:nowrap}.pill.good{color:var(--green);border-color:#24614e}.pill.warn{color:var(--amber);border-color:#715a26}.pill.bad{color:#fda4af;border-color:#713545}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #34465f;border-radius:12px;font-size:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.searchbar{margin-bottom:12px}.graph{width:100%;height:340px;background:#0a1322;border:1px solid var(--line);border-radius:12px;touch-action:pan-y}.timeline{border-left:2px solid #35536e;margin:8px 0 8px 8px;padding-left:16px;display:grid;gap:12px}.event{position:relative}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);left:-22px;top:4px}.event time{font-size:10px;color:var(--accent)}.event strong{display:block;margin-top:3px}.event p{font-size:11px;color:var(--muted);margin:3px 0}.preview{max-width:100%;max-height:180px;border-radius:9px;margin-top:8px}.room{position:relative;min-height:260px;background:linear-gradient(135deg,#101c2d,#0b1322);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center}.room svg{width:100%;max-height:330px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d9f5ff;color:#08202b;padding:11px 16px;border-radius:12px;font-weight:700;z-index:20;box-shadow:0 8px 30px #0008;display:none;max-width:90vw}.foot{text-align:center;color:#647891;font-size:10px;margin:22px 0}.hide{display:none!important}@media(max-width:700px){.grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}.formrow{grid-template-columns:1fr 1fr}.header-actions button span{display:none}}@media(min-width:900px){main{padding:24px}.hero{padding:28px}.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* Quick capture: conçu pour une saisie terrain en quelques secondes */
+#quickFab{position:fixed;z-index:30;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:68px;height:68px;border:0;border-radius:50%;font-size:38px;line-height:1;background:var(--accent);color:#06121d;box-shadow:0 8px 30px #0009}
+#quickFab:active{transform:scale(.96)}
+#quickShade{display:none;position:fixed;inset:0;z-index:40;background:#020712d9;backdrop-filter:blur(8px);padding:16px;align-items:flex-end;justify-content:center}
+#quickShade.open{display:flex}
+#quickPanel{width:min(100%,560px);max-height:90dvh;overflow:auto;background:#111b2d;border:1px solid #38536d;border-radius:22px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 20px 80px #000b}
+#quickPanel h2{font-size:21px;margin:0 0 5px}
+#quickPanel .qsub{color:var(--muted);font-size:12px;margin:0 0 15px}
+.qchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 15px}
+.qchoice{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.qchoice b{font-size:25px}
+.qchoice.selected{border-color:var(--accent);background:#17364c;color:var(--accent)}
+#quickFields{display:grid;gap:10px}
+#quickFields label{font-size:11px;color:var(--muted)}
+#quickFields input,#quickFields textarea,#quickFields select{font-size:16px;padding:13px}
+#quickFields textarea{min-height:64px}
+.qactions{display:flex;gap:8px;margin-top:14px}
+.qactions button{flex:1;min-height:48px}
+@media(min-width:700px){#quickShade{align-items:center}}
+
 </style>
 </head>
 <body>
@@ -61,7 +82,24 @@
  <div class="card"><h2>Limites et usage responsable</h2><p class="small muted">SCOPE organise les informations que tu fournis. Il ne vérifie pas automatiquement la véracité d'une source, ne donne pas accès à des comptes privés, ne localise pas une personne et ne contourne aucune protection. Pour une recherche de personne, utilise uniquement des informations obtenues légalement et respecte la vie privée et les règles applicables. Une empreinte cryptographique prouve l'identité binaire d'un fichier comparé, pas la véracité de son contenu ni l'heure réelle de sa création.</p><p class="small muted">Les dates saisies sont des dates déclarées, sauf si elles sont appuyées par une source fiable. Les statuts sont des annotations de travail, pas des certifications.</p></div>
  </div></section>
 <div class="foot">SCOPE · LOCAL-FIRST INVESTIGATION WORKSPACE · VERSION 0.1.0 · DONNÉES DANS CE NAVIGATEUR</div>
-</main><div class="toast" id="toast"></div>
+</main>
+<button id="quickFab" aria-label="Ajouter rapidement" title="Ajouter rapidement">＋</button>
+<div id="quickShade" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+ <div id="quickPanel">
+  <div class="row"><div><h2 id="quickTitle">Capture rapide</h2><p class="qsub">Une info, un geste. Tu complèteras plus tard.</p></div><button id="quickClose" aria-label="Fermer">✕</button></div>
+  <div class="qchoices">
+   <button class="qchoice" data-qtype="qui"><b>👤</b>QUI</button>
+   <button class="qchoice" data-qtype="quoi"><b>📦</b>QUOI</button>
+   <button class="qchoice" data-qtype="ou"><b>📍</b>OÙ</button>
+   <button class="qchoice" data-qtype="quand"><b>🕒</b>QUAND</button>
+   <button class="qchoice" data-qtype="comment"><b>📝</b>OBSERVATION</button>
+   <button class="qchoice" data-qtype="source"><b>📎</b>SOURCE</button>
+  </div>
+  <div id="quickFields"><p class="muted small">Choisis une catégorie pour enregistrer une information.</p></div>
+  <div class="qactions"><button id="quickCancel">Annuler</button><button id="quickSave" class="primary" disabled>＋ Enregistrer</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 (()=>{'use strict';
 const DB='scope-local-v1',STORE='records';let db,records=[],points=JSON.parse(localStorage.getItem('scope-spatial-points')||'[]'),activeCase=null;
@@ -115,6 +153,48 @@ $('globalSearch').oninput=()=>{let q=$('globalSearch').value.trim().toLowerCase(
 $('exportTop').onclick=exportAll;$('exportAll').onclick=exportAll;$('importTop').onclick=$('importAll').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{if(e.target.files[0])await importAll(e.target.files[0]);e.target.value=''};
 $('wipeAll').onclick=async()=>{if(confirm('Effacer définitivement tous les dossiers, sources, pièces jointes et relations de ce navigateur ?')){let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).clear();await new Promise(res=>t.oncomplete=res);points=[];localStorage.removeItem('scope-spatial-points');await refresh();toast('Données locales effacées')}};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+
+/* Capture terrain ultra-rapide */
+const qState={type:null};
+const qMeta={
+ qui:{label:'Qui ?',placeholder:'Nom ou désignation',kind:'entity',entityType:'Personne'},
+ quoi:{label:'Quoi ?',placeholder:'Objet, véhicule, élément…',kind:'entity',entityType:'Objet'},
+ ou:{label:'Où ?',placeholder:'Lieu ou adresse',kind:'entity',entityType:'Lieu'},
+ quand:{label:'Quand ?',placeholder:'Que s’est-il passé ?',kind:'event'},
+ comment:{label:'Observation',placeholder:'Note courte, détail constaté…',kind:'entity',entityType:'Observation'},
+ source:{label:'Source / pièce',placeholder:'Titre ou description',kind:'source'}
+};
+function qOpen(){ $('quickShade').classList.add('open');qSelect(''); }
+function qClose(){ $('quickShade').classList.remove('open'); }
+function qSelect(t){
+ qState.type=t||null;
+ document.querySelectorAll('[data-qtype]').forEach(b=>b.classList.toggle('selected',b.dataset.qtype===t));
+ const f=$('quickFields'),save=$('quickSave');
+ if(!t){f.innerHTML='<p class="muted small">Choisis une catégorie pour enregistrer une information.</p>';save.disabled=true;return}
+ const m=qMeta[t],label=m.label;
+ f.innerHTML='<div><label for="qMain">'+label+'</label><input id="qMain" autocomplete="off" placeholder="'+m.placeholder+'" maxlength="300"></div>'+
+ (t==='quand'?'<div><label for="qDate">Date et heure (facultatif)</label><input id="qDate" type="datetime-local"></div>':'')+
+ (t==='source'?'<div><label for="qOrigin">Origine / URL (facultatif)</label><input id="qOrigin" placeholder="Lien, auteur, référence…"></div>':'')+
+ '<div><label for="qNote">'+(t==='comment'?'Détail (facultatif)':'Précision (facultatif)')+'</label><textarea id="qNote" placeholder="Quelques mots…"></textarea></div>'+
+ '<div><label for="qCase">Dossier (facultatif)</label><select id="qCase"><option value="">À classer plus tard</option>'+cases().map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></div>';
+ save.disabled=false;
+ $('qMain').focus();
+}
+async function qSave(){
+ const t=qState.type,m=qMeta[t],v=$('qMain')?.value.trim();
+ if(!v){$('qMain')?.focus();return}
+ const note=$('qNote')?.value.trim()||'',caseId=$('qCase')?.value||'';
+ let r;
+ if(m.kind==='event')r={kind:'event',title:v,date:$('qDate')?.value||'',caseId,status:'À vérifier',description:note};
+ else if(m.kind==='source')r={kind:'source',title:v,type:'Autre',caseId,origin:$('qOrigin')?.value.trim()||'',notes:note,status:'À vérifier',fileData:null,fileName:null,fileSize:0,hash:null};
+ else r={kind:'entity',name:v,type:m.entityType,caseId,description:note,status:'À vérifier'};
+ await add(r);qClose();go('overview');
+}
+$('quickFab').onclick=qOpen;$('quickClose').onclick=qClose;$('quickCancel').onclick=qClose;$('quickSave').onclick=qSave;
+$('quickShade').addEventListener('click',e=>{if(e.target===$('quickShade'))qClose()});
+document.querySelectorAll('[data-qtype]').forEach(b=>b.onclick=()=>qSelect(b.dataset.qtype));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')qClose()});
+
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='spatial')drawRoom();window.scrollTo({top:0,behavior:'smooth'})}
 (async()=>{try{db=await openDB();await refresh();drawRoom()}catch(e){alert('Stockage local indisponible : '+e.message)}})();
 })();
