@@ -1,4 +1,4 @@
-# SENTINEL Mobile 0.2
+# SENTINEL Mobile 0.3
 
 Prototype PWA conçu pour être piloté depuis un iPhone, sans abonnement Apple Developer et sans Cloudflare.
 
@@ -34,3 +34,7 @@ Configuration et limites :
 - Cette passerelle ne permet pas de contrôler les autres apps ou le système iOS.
 
 GitHub Pages héberge uniquement les fichiers statiques de la PWA : aucune clé secrète ni autorité serveur ne doit y être placée.
+
+
+## Bridge 0.3
+The iOS Shortcuts bridge sends two plain-text lines (title then body) instead of JSON. Configure the shortcut with Split Text by new lines, retrieve list item 1 and item 2, create the note, then return SENTINEL_OK.
